@@ -1,37 +1,35 @@
 # Bolha UI for Mastodon
 
-A warm, friendly theme for Mastodon's web interface, made for [bolha.us](https://bolha.us) and the
-other [bolha.io](https://bolha.io) communities. Columns become cards, column headers and times are
-set in a monospaced type, buttons and tabs are pills, and everything uses the bolha yellow (or the
-red **GCN** variant).
+A warm, friendly theme for Mastodon 5's web interface, made for [bolha.us](https://bolha.us) and the
+other [bolha.io](https://bolha.io) communities. One theme, eight colours: each one tints the page
+around the columns, the current page is a solid bubble, and text and titles are set in Ubuntu.
 
-It works in the **advanced web interface** (many columns), in the **single column** layout and on
+It works in the **single column** layout, in the **advanced web interface** (many columns) and on
 phones, in **light, dark and high contrast**, following each person's own appearance settings.
 
 [Português](README.pt-BR.md) · Website: [ui.bolha.us](https://ui.bolha.us/en/)
 
-![Bolha UI, dark, advanced web interface](screenshots/advanced-dark.png)
+![Bolha UI, yellow, dark, single column](screenshots/home-dark.png)
 
-| Light | GCN variant (red) |
+| Light | On the phone |
 |---|---|
-| ![Bolha UI, light](screenshots/advanced-light.png) | ![Bolha UI GCN, dark](screenshots/advanced-gcn.png) |
+| ![Bolha UI, yellow, light](screenshots/home-light.png) | ![Bolha UI on the phone: yellow light and lagoon dark](screenshots/phone.png) |
 
-| Single column, light | Single column, dark |
+![The eight colours, light and dark](screenshots/colours.png)
+
+| Advanced interface, light | Advanced interface, dark |
 |---|---|
-| ![Single column, light](screenshots/simple-light.png) | ![Single column, dark](screenshots/simple-dark.png) |
+| ![Advanced interface, light](screenshots/advanced-light.png) | ![Advanced interface, dark](screenshots/advanced-dark.png) |
 
-Since 1.1.0 the accent tints the search box, the notification filters, the compose footer and the
-filtered-notifications banner, in both variants, light and dark:
-
-![Tinted surfaces: Bolha UI and Bolha UI GCN, dark and light](screenshots/tinted-surfaces.png)
-
-<sub>The screenshots are design mockups with made-up people and posts; the theme itself runs on
-bolha.us and jornalismo.social.</sub>
+<sub>Screenshots of a test server running the bolha.us fork of Mastodon, with made-up people and
+posts. The exact times, the coloured visibility icons and the card in the sidebar come from the fork,
+not from the theme.</sub>
 
 ## Contents
 
 - [What you get](#what-you-get)
 - [Install](#install)
+- [Upgrading from 1.x](#upgrading-from-1x)
 - [Versions](#versions)
 - [Architecture](#architecture)
 - [Testing and security](#testing-and-security)
@@ -39,16 +37,16 @@ bolha.us and jornalismo.social.</sub>
 
 ## What you get
 
-- **Two themes**: `Bolha UI` (yellow) and `Bolha UI GCN` (red), side by side with Mastodon's own.
-- **Light, dark and high contrast** in each one: the theme follows the colour scheme and contrast
-  each person picks in *Preferences › Appearance* (or their system's).
+- **Eight colours** in one theme: yellow (the default), orange, red, cherry, purple, lagoon, green and
+  graphite, picked in *Preferences › Appearance*.
+- **Light, dark and high contrast** in each colour: the theme follows the colour scheme and contrast
+  each person picks (or their system's). CI checks the contrast of the palette (WCAG AA, 4.5:1).
 - **Ubuntu and Ubuntu Mono**, bundled with the theme, so everyone sees the same type. People who
   turn on *Use system's default font* get their system font, as usual.
-- **Advanced web interface**: each column is a card, headers in mono capitals, the instance mascot
-  centred at the bottom of the compose drawer without being cut.
-- **Small and upgrade-friendly**: about 110 lines on top of Mastodon's default theme, almost all of
-  them design tokens, so a Mastodon upgrade rarely breaks it.
-- Tested on **Mastodon 4.7**. Older versions (before the 4.6 colour-scheme tokens) are not supported.
+- **Small and upgrade-friendly**: one block of variables per colour and a handful of rules on top of
+  Mastodon's default theme, so a Mastodon upgrade rarely breaks it.
+- For **Mastodon 5** (developed on 5.0.0-rc.3). Mastodon 4.6 and 4.7 stay on
+  [Bolha UI 1.2](https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/tree/v1.2.0).
 
 ## Install
 
@@ -62,8 +60,8 @@ You need shell access to the server's Mastodon source tree (a standard
 ```sh
 # as the mastodon user
 cd ~
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v1.2.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
-./mastodon-bolha-ui-1.2.0-*/install.sh ~/live
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
+./mastodon-bolha-ui-2.0.0-*/install.sh ~/live
 
 cd ~/live
 RAILS_ENV=production bundle exec rails assets:precompile
@@ -74,12 +72,13 @@ systemctl restart mastodon-web mastodon-sidekiq mastodon-streaming
 ```
 
 `install.sh` copies the theme into `app/javascript/styles`, the fonts into `app/javascript/fonts`,
-the theme names into `config/locales` and adds two lines to `config/themes.yml`. It touches nothing
-else. Run it with `--dry-run` first to see what it would do, and with `--uninstall` to remove it.
+the theme names into `config/locales` and adds one entry to `config/themes.yml`. It touches nothing
+else. It stops, changing nothing, if the tree is not Mastodon 5. Run it with `--dry-run` first to see what it
+would do, and with `--uninstall` to remove it.
 
 Then:
 
-- **Each person** picks *Bolha UI* or *Bolha UI GCN (red)* in *Preferences › Appearance › Theme*.
+- **Each person** picks *Bolha UI*, and then a colour, in *Preferences › Appearance*.
 - **To make it the default** for visitors and new accounts: *Administration › Server settings ›
   Appearance › Default theme*.
 
@@ -94,10 +93,10 @@ Mastodon source with the theme added:
 
 ```sh
 git clone https://github.com/mastodon/mastodon.git && cd mastodon
-git checkout v4.7.5                      # the version you run
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v1.2.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
-../mastodon-bolha-ui-1.2.0-*/install.sh .
-docker build -t my-registry/mastodon:v4.7.5-bolha-ui .
+git checkout v5.0.0                      # the version you run
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
+../mastodon-bolha-ui-2.0.0-*/install.sh .
+docker build -t my-registry/mastodon:v5.0.0-bolha-ui .
 ```
 
 Use that image for the `web` and `sidekiq` services (the `streaming` image doesn't change), then pick
@@ -106,14 +105,29 @@ the theme as in option 1.
 ### 3. As custom CSS (no server access needed)
 
 Admins can paste the plain-CSS build into *Administration › Server settings › Appearance › Custom
-CSS*: [`dist/bolha-ui.css`](dist/bolha-ui.css) (yellow) or [`dist/bolha-ui-gcn.css`](dist/bolha-ui-gcn.css)
-(red). It applies to everyone, on top of whatever theme each person uses.
+CSS*: [`dist/bolha-ui.css`](dist/bolha-ui.css). It has the eight colours; what shows is yellow, unless
+the page is already on a colour with the same name. It applies to everyone, on top of whatever theme each person uses.
 
 The same file works as a personal style with a browser extension such as
-[Stylus](https://github.com/openstyles/stylus), for any Mastodon 4.7 server.
+[Stylus](https://github.com/openstyles/stylus), for any Mastodon 5 server.
 
 This way has no bundled fonts (Mastodon doesn't allow fonts from other sites): Ubuntu shows where it
 is installed, the system font elsewhere.
+
+## Upgrading from 1.x
+
+Run the 2.x `install.sh` on the Mastodon 5 tree: it removes the files and the two `themes.yml` entries
+of 1.x. *Bolha UI GCN* no longer exists; it is now the red colour, with the same reds. Accounts that
+picked one of the old themes are moved by a script in the repository:
+
+```sh
+# from the Mastodon tree, after the upgrade
+RAILS_ENV=production bundle exec rails runner /path/to/scripts/migrate-1.x.rb            # only counts
+APPLY=1 RAILS_ENV=production bundle exec rails runner /path/to/scripts/migrate-1.x.rb    # changes the accounts
+```
+
+It also moves accounts from Tangerine UI to the closest colour, for servers that are replacing it, and
+leaves accounts on any other theme alone. It is not in the release tarball: take it from the repository.
 
 ## Versions
 
@@ -133,30 +147,30 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md). Add an entry wh
 Why it exists: bolha.us used [Tangerine UI](https://github.com/mattbirchler/TangerineUI-for-Mastodon),
 a full stylesheet of around 9,000 lines laid over Mastodon. It looks great, but every Mastodon release
 can rename a class and break it, and features of our own had to fight it. Mastodon 4.6 and later
-describe their look with design tokens (`--color-bg-primary`, `--color-text-brand`…) for dark, light
-and high contrast. Bolha UI sets those tokens and adds only what tokens can't reach.
+describe their look with design tokens (`--color-bg-primary`, `--color-text-brand`…), and Mastodon 5 derives most of them from a few base colours
+(`--base-color-bg`, `--base-color-bg-accent`…). Bolha UI sets those and adds only what they can't reach.
 
 How it works, step by step:
 
-1. `bolha-ui.scss` loads Mastodon's own `application.scss` (the default theme), then the fonts, then
-   `bolha-ui/_theme.scss`.
-2. `_theme.scss` replaces the grey and indigo scales with warm neutrals and the family accent, and
-   sets the text, background, border and brand tokens for `[data-color-scheme='dark']`,
-   `[data-color-scheme='light']` and `[data-contrast='high']`. Mastodon sets those attributes from
-   each person's preferences, so the theme follows them.
-3. A few component rules finish the look: columns as cards, mono column headers, pill buttons and
-   tabs, mono handles and times, and the mascot in the compose drawer.
-4. `bolha-ui-gcn.scss` is the same plus `_gcn.scss`, which only swaps the accent variables.
+1. `scripts/palette.py` holds the eight colours. It works out every shade in OKLCH, checks the contrast
+   and writes `_palette.scss`: one block of `--base-color-*` per colour, scheme and contrast. Red uses the
+   exact tones of the gcn family instead of generated ones.
+2. `config/themes.yml` lists the colours. Mastodon 5 shows them in *Preferences › Appearance* and sets
+   `data-theme-color`, `data-color-scheme` and `data-contrast` on the page from each person's preferences.
+3. `bolha-ui.scss` loads Mastodon's own `application.scss` (the default theme), then the fonts, the palette
+   and `_theme.scss`.
+4. `_theme.scss` has the few rules that variables don't reach: the solid bubbles of the current tab and
+   page, the fonts, focus rings, text selection and the mascot's background.
 
 | Path | What |
 |---|---|
-| `src/app/javascript/styles/bolha-ui.scss`, `bolha-ui-gcn.scss` | the two themes, as listed in `config/themes.yml` |
-| `src/app/javascript/styles/bolha-ui/_theme.scss` | tokens and component rules (the theme) |
-| `src/app/javascript/styles/bolha-ui/_gcn.scss` | the red accent |
+| `src/app/javascript/styles/bolha-ui.scss` | the theme, as listed in `config/themes.yml` |
+| `src/app/javascript/styles/bolha-ui/_palette.scss` | the eight colours, generated by `scripts/palette.py` |
+| `src/app/javascript/styles/bolha-ui/_theme.scss` | the component rules |
 | `src/app/javascript/styles/bolha-ui/_fonts.scss` | `@font-face` for Ubuntu and Ubuntu Mono |
 | `src/app/javascript/fonts/bolha-ui/` | the woff2 files (latin, latin-ext) and their licence |
-| `src/config/locales/bolha-ui.yml` | theme names in the theme picker |
-| `dist/` | plain-CSS builds for custom CSS / Stylus (`scripts/build-dist.sh`) |
+| `src/config/locales/bolha-ui.yml` | theme and colour names in the preferences |
+| `dist/` | plain-CSS build for custom CSS / Stylus (`scripts/build-dist.sh`) |
 | `install.sh` | installs or removes the theme in a Mastodon tree |
 | `site/` | [ui.bolha.us](https://ui.bolha.us), the theme's page (`python3 site/build.py`, GitLab Pages) |
 
@@ -164,7 +178,9 @@ How it works, step by step:
 
 Every push runs, in GitLab CI:
 
-- **sass**: both themes compile with Dart Sass (Mastodon's `application.scss` replaced by a stub).
+- **sass**: the theme compiles with Dart Sass (Mastodon's `application.scss` replaced by a stub).
+- **palette**: `scripts/palette.py --check`, the contrast of every colour in light, dark and high contrast,
+  and that `_palette.scss` is up to date.
 - **dist**: `dist/` matches the sources (`scripts/build-dist.sh --check`).
 - **install**: `scripts/test-install.sh` installs into a throwaway fake Mastodon tree, installs again
   (nothing duplicated), checks that `--dry-run` changes nothing and that `--uninstall` brings the tree
@@ -174,7 +190,7 @@ Every push runs, in GitLab CI:
 
 The theme is only CSS and fonts: no JavaScript, nothing that talks to other servers, and the custom
 CSS build works inside Mastodon's default content security policy. `install.sh` only writes the theme's
-own files and two lines of `config/themes.yml` in the directory you give it.
+own files and its entry in `config/themes.yml` in the directory you give it.
 
 To report a security problem, write to contato@gutocarvalho.net.
 

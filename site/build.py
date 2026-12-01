@@ -17,7 +17,7 @@ OUT = REPO_DIR / (sys.argv[1] if len(sys.argv) > 1 else "public")
 VERSION = (REPO_DIR / "VERSION").read_text().strip()
 REPO = "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui"
 TARBALL = f"{REPO}/-/jobs/artifacts/v{VERSION}/raw/mastodon-bolha-ui.tar.gz?job=release"
-IMAGES = ["advanced-dark", "advanced-light", "advanced-gcn", "simple-light", "simple-dark", "tinted-surfaces"]
+IMAGES = ["home-dark", "home-light", "phone", "colours", "advanced-light", "advanced-dark"]
 
 
 def releases(limit=5):
@@ -36,10 +36,10 @@ cd ~/live && RAILS_ENV=production bundle exec rails assets:precompile
 systemctl restart mastodon-web mastodon-sidekiq mastodon-streaming"""
 
 DOCKER = f"""git clone https://github.com/mastodon/mastodon.git && cd mastodon
-git checkout v4.7.5                      # a versão que você roda
+git checkout v5.0.0                      # a versão que você roda
 curl -fsSL "{TARBALL}" | tar -xz -C ..
 ../mastodon-bolha-ui-{VERSION}-*/install.sh .
-docker build -t meu-registry/mastodon:v4.7.5-bolha-ui ."""
+docker build -t meu-registry/mastodon:v5.0.0-bolha-ui ."""
 
 EN_CODE = {
     "# como usuário mastodon": "# as the mastodon user",
@@ -52,31 +52,31 @@ T = {
     "pt": {
         "lang": "pt-BR", "path": "", "other_href": "/en/", "other_label": "EN", "theme": "tema",
         "title": "Bolha UI · tema para Mastodon",
-        "desc": "Bolha UI: um tema quente e amigável para a interface web do Mastodon, em amarelo ou vermelho, claro e escuro. Como instalar no seu servidor.",
+        "desc": "Bolha UI: um tema quente e amigável para a interface web do Mastodon, em oito cores, claro e escuro. Como instalar no seu servidor.",
         "kicker": f"tema para mastodon · v{VERSION}",
         "h1": "Bolha UI, o Mastodon com a <em>cara da bolha</em>",
-        "lede": "Um tema para a interface web do Mastodon. Colunas viram cartões, títulos e horários em fonte mono, botões em pílula e o amarelo da bolha em tudo (ou o vermelho, na variante GCN). Claro, escuro e alto contraste, do jeito que cada pessoa escolher.",
+        "lede": "Um tema para a interface web do Mastodon 5. São oito cores: cada uma tinge a página em volta das colunas, a página atual vira uma bolha cheia e os textos usam Ubuntu. Claro, escuro e alto contraste, do jeito que cada pessoa escolher.",
         "cta_install": "Como instalar", "cta_repo": "Código no GitLab",
         "s_shots": "como fica",
-        "caps": ["Interface avançada, escuro", "Interface avançada, claro", "Variante GCN (vermelho)",
-                 "Coluna única, claro", "Coluna única, escuro", "Fundos tingidos (desde a 1.1.0)"],
-        "mock": "As imagens são simulações com pessoas e posts inventados; o tema de verdade roda no bolha.us e no jornalismo.social.",
+        "caps": ["Coluna única, escuro", "Coluna única, claro", "No celular: amarelo e lagoa",
+                 "As oito cores, claro e escuro", "Interface avançada, claro", "Interface avançada, escuro"],
+        "mock": "As imagens são de um servidor de teste com o fork do Mastodon da bolha, com pessoas e posts inventados. A hora exata, os ícones coloridos de visibilidade e o cartão da barra lateral são do fork, não do tema.",
         "s_what": "o que vem",
         "what": [
-            ("Dois temas", "<b>Bolha UI</b> (amarelo) e <b>Bolha UI GCN</b> (vermelho), ao lado dos temas do próprio Mastodon."),
+            ("Oito cores", "Amarelo (o padrão), laranja, vermelho, cereja, roxo, lagoa, verde e grafite, num tema só."),
             ("Claro, escuro e alto contraste", "Segue o esquema de cores e o contraste que cada pessoa escolhe em Preferências › Aparência."),
             ("Fontes Ubuntu", "Ubuntu e Ubuntu Mono vêm junto, então todo mundo vê a mesma letra."),
-            ("Pequeno e resistente", "Cerca de 110 linhas sobre o tema padrão, quase tudo variável de design. Atualizar o Mastodon raramente quebra."),
+            ("Pequeno e resistente", "Um bloco de variáveis por cor e poucas regras sobre o tema padrão. Atualizar o Mastodon raramente quebra."),
         ],
         "s_install": "como instalar",
-        "install_p": "Três jeitos, do mais completo ao mais rápido. Testado no Mastodon 4.7.",
+        "install_p": "Três jeitos, do mais completo ao mais rápido. Para o Mastodon 5; no 4.6 e no 4.7, use a <a href=\"{repo}/-/tree/v1.2.0\">1.2</a>.",
         "opt1_t": "1. No seu servidor (recomendado)",
-        "opt1_p": "Para instalações a partir do código-fonte. O <code>install.sh</code> copia o tema, as fontes e os nomes, e acrescenta duas linhas em <code>config/themes.yml</code>. Use <code>--dry-run</code> para ver antes e <code>--uninstall</code> para remover.",
-        "opt1_after": "Depois cada pessoa escolhe o tema em <b>Preferências › Aparência › Tema</b>. Para virar o padrão de quem chega: <b>Administração › Configurações do servidor › Aparência</b>.",
+        "opt1_p": "Para instalações a partir do código-fonte. O <code>install.sh</code> copia o tema, as fontes e os nomes, e acrescenta uma entrada em <code>config/themes.yml</code>. Use <code>--dry-run</code> para ver antes e <code>--uninstall</code> para remover.",
+        "opt1_after": "Depois cada pessoa escolhe o tema e a cor em <b>Preferências › Aparência</b>. Para virar o padrão de quem chega: <b>Administração › Configurações do servidor › Aparência</b>.",
         "opt2_t": "2. Com Docker",
         "opt2_p": "As imagens oficiais já vêm com os assets compilados, então o tema precisa de uma imagem própria. Use-a nos serviços <code>web</code> e <code>sidekiq</code>; o <code>streaming</code> não muda.",
         "opt3_t": "3. Como CSS personalizado (sem acesso ao servidor)",
-        "opt3_p": "Cole o CSS pronto em <b>Administração › Configurações do servidor › Aparência › CSS personalizado</b>: <a href=\"{repo}/-/raw/main/dist/bolha-ui.css\">bolha-ui.css</a> (amarelo) ou <a href=\"{repo}/-/raw/main/dist/bolha-ui-gcn.css\">bolha-ui-gcn.css</a> (vermelho). O mesmo arquivo funciona como estilo pessoal no <a href=\"https://github.com/openstyles/stylus\">Stylus</a>, em qualquer servidor Mastodon 4.7. Esse jeito não traz as fontes.",
+        "opt3_p": "Cole o CSS pronto em <b>Administração › Configurações do servidor › Aparência › CSS personalizado</b>: <a href=\"{repo}/-/raw/main/dist/bolha-ui.css\">bolha-ui.css</a>. O mesmo arquivo funciona como estilo pessoal no <a href=\"https://github.com/openstyles/stylus\">Stylus</a>, em qualquer servidor Mastodon 5. Esse jeito não traz as fontes.",
         "s_ver": "versões",
         "ver_p": "A versão é <code>X.Y.Z-BUILD</code>, e o tema mostra a sua onde houver a classe <code>bolha-ui-version</code>. O que mudou em cada uma está no <a href=\"{repo}/-/blob/main/CHANGELOG.md\">CHANGELOG</a> (em inglês).",
         "th_ver": ["Versão", "Data", ""], "latest": "atual",
@@ -88,31 +88,31 @@ T = {
     "en": {
         "lang": "en", "path": "en", "other_href": "/", "other_label": "PT", "theme": "theme",
         "title": "Bolha UI · a Mastodon theme",
-        "desc": "Bolha UI: a warm, friendly theme for Mastodon's web interface, in yellow or red, light and dark. How to install it on your server.",
+        "desc": "Bolha UI: a warm, friendly theme for Mastodon's web interface, in eight colours, light and dark. How to install it on your server.",
         "kicker": f"mastodon theme · v{VERSION}",
         "h1": "Bolha UI, Mastodon with the <em>bolha look</em>",
-        "lede": "A theme for Mastodon's web interface. Columns become cards, headers and times are set in mono, buttons are pills, and everything wears the bolha yellow (or red, in the GCN variant). Light, dark and high contrast, the way each person picks.",
+        "lede": "A theme for Mastodon 5's web interface. There are eight colours: each one tints the page around the columns, the current page is a solid bubble, and text is set in Ubuntu. Light, dark and high contrast, the way each person picks.",
         "cta_install": "How to install", "cta_repo": "Code on GitLab",
         "s_shots": "how it looks",
-        "caps": ["Advanced interface, dark", "Advanced interface, light", "GCN variant (red)",
-                 "Single column, light", "Single column, dark", "Tinted surfaces (since 1.1.0)"],
-        "mock": "The screenshots are mockups with made-up people and posts; the real theme runs on bolha.us and jornalismo.social.",
+        "caps": ["Single column, dark", "Single column, light", "On the phone: yellow and lagoon",
+                 "The eight colours, light and dark", "Advanced interface, light", "Advanced interface, dark"],
+        "mock": "The screenshots are from a test server running the bolha fork of Mastodon, with made-up people and posts. The exact times, the coloured visibility icons and the sidebar card come from the fork, not from the theme.",
         "s_what": "what you get",
         "what": [
-            ("Two themes", "<b>Bolha UI</b> (yellow) and <b>Bolha UI GCN</b> (red), next to Mastodon's own."),
+            ("Eight colours", "Yellow (the default), orange, red, cherry, purple, lagoon, green and graphite, in one theme."),
             ("Light, dark and high contrast", "Follows the colour scheme and contrast each person picks in Preferences › Appearance."),
             ("Ubuntu fonts", "Ubuntu and Ubuntu Mono are bundled, so everyone sees the same type."),
-            ("Small and sturdy", "About 110 lines on top of the default theme, almost all design tokens. Mastodon upgrades rarely break it."),
+            ("Small and sturdy", "One block of variables per colour and a handful of rules on top of the default theme. Mastodon upgrades rarely break it."),
         ],
         "s_install": "how to install",
-        "install_p": "Three ways, from the most complete to the quickest. Tested on Mastodon 4.7.",
+        "install_p": "Three ways, from the most complete to the quickest. For Mastodon 5; on 4.6 and 4.7, use <a href=\"{repo}/-/tree/v1.2.0\">1.2</a>.",
         "opt1_t": "1. On your server (recommended)",
-        "opt1_p": "For from-source installs. <code>install.sh</code> copies the theme, the fonts and the names, and adds two lines to <code>config/themes.yml</code>. Use <code>--dry-run</code> to look first and <code>--uninstall</code> to remove it.",
-        "opt1_after": "Then each person picks the theme in <b>Preferences › Appearance › Theme</b>. To make it the default for newcomers: <b>Administration › Server settings › Appearance</b>.",
+        "opt1_p": "For from-source installs. <code>install.sh</code> copies the theme, the fonts and the names, and adds one entry to <code>config/themes.yml</code>. Use <code>--dry-run</code> to look first and <code>--uninstall</code> to remove it.",
+        "opt1_after": "Then each person picks the theme and the colour in <b>Preferences › Appearance</b>. To make it the default for newcomers: <b>Administration › Server settings › Appearance</b>.",
         "opt2_t": "2. With Docker",
         "opt2_p": "The official images have their assets built in, so the theme needs its own image. Use it for the <code>web</code> and <code>sidekiq</code> services; <code>streaming</code> doesn't change.",
         "opt3_t": "3. As custom CSS (no server access)",
-        "opt3_p": "Paste the ready CSS into <b>Administration › Server settings › Appearance › Custom CSS</b>: <a href=\"{repo}/-/raw/main/dist/bolha-ui.css\">bolha-ui.css</a> (yellow) or <a href=\"{repo}/-/raw/main/dist/bolha-ui-gcn.css\">bolha-ui-gcn.css</a> (red). The same file works as a personal style with <a href=\"https://github.com/openstyles/stylus\">Stylus</a> on any Mastodon 4.7 server. This way has no bundled fonts.",
+        "opt3_p": "Paste the ready CSS into <b>Administration › Server settings › Appearance › Custom CSS</b>: <a href=\"{repo}/-/raw/main/dist/bolha-ui.css\">bolha-ui.css</a>. The same file works as a personal style with <a href=\"https://github.com/openstyles/stylus\">Stylus</a> on any Mastodon 5 server. This way has no bundled fonts.",
         "s_ver": "versions",
         "ver_p": "Versions look like <code>X.Y.Z-BUILD</code>, and the theme shows its own wherever there is the class <code>bolha-ui-version</code>. What changed in each one is in the <a href=\"{repo}/-/blob/main/CHANGELOG.md\">CHANGELOG</a>.",
         "th_ver": ["Version", "Date", ""], "latest": "current",
@@ -145,7 +145,7 @@ def page(t):
     en = t["lang"] == "en"
     fix = (lambda s: s) if not en else (lambda s: [s := s.replace(a, b) for a, b in EN_CODE.items()][-1])
     shots = "".join(
-        f'<figure class="shot{" wide" if i in (0, 5) else ""}"><a href="/img/{n}.png"><img src="/img/{n}.png" alt="{c}" loading="{"eager" if i == 0 else "lazy"}"></a><figcaption>{c}</figcaption></figure>'
+        f'<figure class="shot{" wide" if i in (0, 3) else ""}"><a href="/img/{n}.png"><img src="/img/{n}.png" alt="{c}" loading="{"eager" if i == 0 else "lazy"}"></a><figcaption>{c}</figcaption></figure>'
         for i, (n, c) in enumerate(zip(IMAGES, t["caps"]))
     )
     what = "".join(f'<div class="cc"><b>{a}</b><p>{b}</p></div>' for a, b in t["what"])
@@ -163,7 +163,7 @@ def page(t):
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
 <meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}">
-<meta property="og:image" content="https://ui.bolha.us/img/advanced-dark.png">
+<meta property="og:image" content="https://ui.bolha.us/img/home-dark.png">
 <link rel="alternate" hreflang="pt-BR" href="https://ui.bolha.us/"><link rel="alternate" hreflang="en" href="https://ui.bolha.us/en/">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="/style.css">
@@ -192,7 +192,7 @@ def page(t):
     <div class="what">{what}</div>
 
     {cat(t['s_install'], 'install')}
-    <p class="txt">{t['install_p']}</p>
+    <p class="txt">{r('install_p')}</p>
     <div class="opt"><b>{t['opt1_t']}</b><p>{t['opt1_p']}</p>{code(fix(SERVER))}<p>{t['opt1_after']}</p></div>
     <div class="opt"><b>{t['opt2_t']}</b><p>{t['opt2_p']}</p>{code(fix(DOCKER))}</div>
     <div class="opt"><b>{t['opt3_t']}</b><p>{r('opt3_p')}</p></div>
