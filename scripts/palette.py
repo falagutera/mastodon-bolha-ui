@@ -39,16 +39,26 @@ C = {
  'graphite':('Graphite', 265,.004, oklch(.36, .012, 265),(.36, .012, 265),oklch(.86, .006, 265),(.90, .005, 265),'white'),
 }
 
+# red is the gcn family's red (open/gcn/ui, style.css): its exact tones where the generated ones drift to brown and salmon
+EXACT = {
+ ('red', 'light'): dict(text='#A3172A'),
+ ('red', 'dark'):  dict(bg='#1B1E25', desktop='#14161B', fg='#ECEEF1', on='#14161B', text='#FF6B78'),
+}
+
 def tokens(n):
     label, h, c, al, tl, ad, td, on = C[n]
     dh, dc = (68, .010) if n == 'yellow' else (h, c)  # dark yellow neutrals read as olive: warmer and calmer
     onl = oklch(.21, .03, h) if on == 'dark' else '#FFFFFF'
-    return {
+    t = {
      'light': dict(bg='#FFFFFF', desktop=oklch(.962, c*1.15, h), fg=oklch(.25, c, h), on=onl, accent=al, text=oklch(*tl), danger='#B3261E'),
      'dark':  dict(bg=oklch(.225, dc*.8, dh), desktop=oklch(.175, dc*.8, dh), fg=oklch(.945, dc*.4, dh), on=oklch(.19, .02, h), accent=ad, text=oklch(*td), danger='#FF9C94'),
      'light-high': dict(accent=oklch(*tl), on='#FFFFFF', fg='#000000'),
      'dark-high': dict(accent=oklch(*td), fg='#FFFFFF'),
     }
+    # high contrast keeps the generated accent: it is further from the background
+    for s in t:
+        t[s].update(EXACT.get((n, s), {}))
+    return t
 
 def pairs(t):
     hl = mix(t['accent'], t['bg'], .08)
