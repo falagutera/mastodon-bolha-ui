@@ -1,29 +1,85 @@
 ---
 en:
+  color_theme:
+    cherry: Cherry
+    graphite: Graphite
+    green: Green
+    lagoon: Lagoon
+    orange: Orange
+    purple: Purple
+    red: Red
+    yellow: Yellow
   themes:
     bolha-ui: Bolha UI
-    bolha-ui-gcn: Bolha UI GCN (red)
 es:
+  color_theme:
+    cherry: Cereza
+    graphite: Grafito
+    green: Verde
+    lagoon: Laguna
+    orange: Naranja
+    purple: Púrpura
+    red: Rojo
+    yellow: Amarillo
   themes:
     bolha-ui: Bolha UI
-    bolha-ui-gcn: Bolha UI GCN (rojo)
 fr:
+  color_theme:
+    cherry: Cerise
+    graphite: Graphite
+    green: Vert
+    lagoon: Lagon
+    orange: Orange
+    purple: Violet
+    red: Rouge
+    yellow: Jaune
   themes:
     bolha-ui: Bolha UI
-    bolha-ui-gcn: Bolha UI GCN (rouge)
 de:
+  color_theme:
+    cherry: Kirsche
+    graphite: Graphit
+    green: Grün
+    lagoon: Lagune
+    orange: Orange
+    purple: Lila
+    red: Rot
+    yellow: Gelb
   themes:
     bolha-ui: Bolha UI
-    bolha-ui-gcn: Bolha UI GCN (rot)
 it:
+  color_theme:
+    cherry: Ciliegia
+    graphite: Grafite
+    green: Verde
+    lagoon: Laguna
+    orange: Arancione
+    purple: Viola
+    red: Rosso
+    yellow: Giallo
   themes:
     bolha-ui: Bolha UI
-    bolha-ui-gcn: Bolha UI GCN (rosso)
 pt-BR:
+  color_theme:
+    cherry: Cereja
+    graphite: Grafite
+    green: Verde
+    lagoon: Lagoa
+    orange: Laranja
+    purple: Roxo
+    red: Vermelho
+    yellow: Amarelo
   themes:
     bolha-ui: Bolha UI
-    bolha-ui-gcn: Bolha UI GCN (vermelho)
 pt-PT:
+  color_theme:
+    cherry: Cereja
+    graphite: Grafite
+    green: Verde
+    lagoon: Lagoa
+    orange: Laranja
+    purple: Roxo
+    red: Vermelho
+    yellow: Amarelo
   themes:
     bolha-ui: Bolha UI
-    bolha-ui-gcn: Bolha UI GCN (vermelho)

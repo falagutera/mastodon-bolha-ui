@@ -12,9 +12,14 @@ sass:
   script:
     # application.scss is Mastodon's own; a stub stands in for it.
     - npx --yes sass@1.93.2 --no-source-map --load-path=ci/stub src/app/javascript/styles/bolha-ui.scss > /tmp/bolha-ui.css
-    - npx --yes sass@1.93.2 --no-source-map --load-path=ci/stub src/app/javascript/styles/bolha-ui-gcn.scss > /tmp/bolha-ui-gcn.css
     - "grep -q 'font-family: \"Ubuntu\"' /tmp/bolha-ui.css"
-    - grep -q -- '--b-accent-d:#FF4D5E' /tmp/bolha-ui-gcn.css
+    - grep -q 'data-theme-color=.graphite' /tmp/bolha-ui.css
+
+palette:
+  stage: test
+  image: python:3.13-alpine
+  script:
+    - python3 scripts/palette.py --check
 
 dist:
   stage: test

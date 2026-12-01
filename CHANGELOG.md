@@ -2,6 +2,19 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.0.0 — unreleased
+
+For Mastodon 5 only (Mastodon 4.6 and 4.7 stay on 1.2). A new look on top of the new web interface.
+
+- One theme, eight colours, picked in Preferences › Appearance: yellow (the default), orange, red,
+  cherry, purple, lagoon, green and graphite. Each has light, dark and high contrast.
+- **Breaking:** "Bolha UI GCN" is gone; it is now the red colour (see "Upgrading from 1.x" in the README).
+- The colour tints the page around the columns and the neutrals; the current tab and the current page
+  are solid bubbles; Ubuntu for text and headings, without the mono uppercase titles of 1.x.
+- Far fewer rules: each colour sets Mastodon's own `--base-color-*` variables and the rest follows.
+- The palette is generated (`scripts/palette.py`) and CI checks its contrast (WCAG AA).
+- `install.sh` replaces a 1.x install and refuses to run on Mastodon 4.
+
 ## 1.2.0 — 2026-11-12
 
 - Versions follow the bolha standard: `X.Y.Z-BUILD`, where `BUILD` is the GitLab pipeline number

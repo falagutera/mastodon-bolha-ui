@@ -6,8 +6,8 @@
 #   --dry-run       only print what would change
 #   --uninstall     remove the files and the themes.yml entries this script added
 #
-# It copies the theme into <mastodon-dir> (styles, fonts, theme names) and adds two lines to
-# config/themes.yml. Nothing else in the tree is touched. Afterwards, rebuild the assets and
+# It copies the theme into <mastodon-dir> (styles, fonts, theme names) and adds one entry to
+# config/themes.yml, replacing the ones of Bolha UI 1.x. Nothing else in the tree is touched. Afterwards, rebuild the assets and
 # restart Mastodon (the script prints how).
 set -eu
 
@@ -31,35 +31,66 @@ if [ ! -f "$dest/config/themes.yml" ] || [ ! -f "$dest/app/javascript/styles/app
 	exit 1
 fi
 
+# Mastodon 5 lists the colours of each theme; 4.x doesn't know how to read such an entry.
+if [ "$uninstall" -eq 0 ] && ! grep -q available_theme_colors "$dest/app/lib/themes.rb" 2>/dev/null; then
+	echo "$dest is not Mastodon 5. For Mastodon 4.6 and 4.7, use Bolha UI 1.2:" >&2
+	echo "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/tree/v1.2.0" >&2
+	exit 1
+fi
+
 run() {
 	if [ "$dry" -eq 1 ]; then echo "would: $*"; else "$@"; fi
 }
 
 # The files the theme owns, relative to the Mastodon tree.
 files="app/javascript/styles/bolha-ui.scss
-app/javascript/styles/bolha-ui-gcn.scss
 app/javascript/styles/bolha-ui
 app/javascript/fonts/bolha-ui
 config/locales/bolha-ui.yml"
-themes="bolha-ui: styles/bolha-ui.scss
-bolha-ui-gcn: styles/bolha-ui-gcn.scss"
+# The files only Bolha UI 1.x had.
+old_files="app/javascript/styles/bolha-ui-gcn.scss
+app/javascript/styles/bolha-ui/_gcn.scss"
+entry="bolha-ui:
+  path: styles/bolha-ui.scss
+  colors:
+    - yellow
+    - orange
+    - red
+    - cherry
+    - purple
+    - lagoon
+    - green
+    - graphite"
+
+# themes.yml without our entries: the line that starts with bolha-ui and the indented ones after it.
+other_themes() {
+	awk '/^bolha-ui(-gcn)?:/ { skip = 1; next } /^[^ ]/ { skip = 0 } !skip' "$dest/config/themes.yml"
+}
+
+# Replace themes.yml with what comes from stdin, keeping the file's owner and mode.
+write_themes() {
+	tmp=$(mktemp)
+	cat > "$tmp"
+	cat "$tmp" > "$dest/config/themes.yml"
+	rm -f "$tmp"
+}
 
 if [ "$uninstall" -eq 1 ]; then
-	for f in $files; do
+	for f in $files $old_files; do
 		[ -e "$dest/$f" ] && run rm -rf "$dest/$f"
 	done
 	if grep -q '^bolha-ui' "$dest/config/themes.yml"; then
 		if [ "$dry" -eq 1 ]; then
-			echo "would: remove the bolha-ui lines from config/themes.yml"
+			echo "would: remove bolha-ui from config/themes.yml"
 		else
-			tmp=$(mktemp)
-			grep -v '^bolha-ui' "$dest/config/themes.yml" > "$tmp"
-			cat "$tmp" > "$dest/config/themes.yml"
-			rm -f "$tmp"
+			other_themes | write_themes
 		fi
 	fi
 	echo "Bolha UI removed from $dest. Users who had it fall back to the site's default theme."
 else
+	for f in $old_files; do
+		[ -e "$dest/$f" ] && run rm -f "$dest/$f"
+	done
 	for f in $files; do
 		if [ -d "$here/src/$f" ]; then
 			# Copy the directory's contents, so a reinstall updates it instead of nesting it.
@@ -70,18 +101,14 @@ else
 			run cp "$here/src/$f" "$dest/$f"
 		fi
 	done
-	echo "$themes" | while IFS= read -r line; do
-		name=${line%%:*}
-		if grep -q "^$name:" "$dest/config/themes.yml"; then
-			echo "themes.yml already has $name"
-		elif [ "$dry" -eq 1 ]; then
-			echo "would: add '$line' to config/themes.yml"
-		else
-			# Make sure the file ends with a newline before appending.
-			[ -z "$(tail -c 1 "$dest/config/themes.yml")" ] || echo >> "$dest/config/themes.yml"
-			echo "$line" >> "$dest/config/themes.yml"
-		fi
-	done
+	themes=$(other_themes; echo "$entry")
+	if [ "$themes" = "$(cat "$dest/config/themes.yml")" ]; then
+		echo "themes.yml already has bolha-ui"
+	elif [ "$dry" -eq 1 ]; then
+		echo "would: add bolha-ui and its colours to config/themes.yml"
+	else
+		echo "$themes" | write_themes
+	fi
 	echo "$(sed -n 's/.*"\(Bolha UI [^"]*\)".*/\1/p' "$here/src/app/javascript/styles/bolha-ui/_version.scss") installed in $dest."
 fi
 
@@ -93,6 +120,7 @@ Next steps:
      Docker: build your own image from this tree (see the README).
   2. Restart Mastodon:
        sudo systemctl restart mastodon-web mastodon-sidekiq mastodon-streaming
-  3. Users pick "Bolha UI" in Preferences > Appearance; admins can make it the
-     site default in Administration > Server settings > Appearance.
+  3. Users pick "Bolha UI" and its colour in Preferences > Appearance; admins can
+     make it the site default in Administration > Server settings > Appearance.
+  4. Coming from Bolha UI 1.x? See "Upgrading from 1.x" in the README.
 EOF
