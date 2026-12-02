@@ -19,9 +19,11 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 ./install.sh "$t" | grep -q "^Bolha UI $(cat VERSION)-" || fail "install.sh does not print the version"
 ./install.sh "$t" > /dev/null # twice: must not duplicate anything
 [ "$(grep -c '^bolha-ui:' "$t/config/themes.yml")" = 1 ] || fail "bolha-ui not added exactly once"
-[ "$(grep -c '^    - cherry$' "$t/config/themes.yml")" = 1 ] || fail "colours not added exactly once"
+[ "$(grep -c '^bolha-ui-expanded:$' "$t/config/themes.yml")" = 1 ] || fail "bolha-ui-expanded not added exactly once"
+[ "$(grep -c '^    - cherry$' "$t/config/themes.yml")" = 2 ] || fail "colours not added exactly once per theme"
 [ "$(grep -c '^    - indigo$' "$t/config/themes.yml")" = 1 ] || fail "the default theme changed"
-for f in app/javascript/styles/bolha-ui.scss app/javascript/styles/bolha-ui/_palette.scss \
+for f in app/javascript/styles/bolha-ui.scss app/javascript/styles/bolha-ui-expanded.scss \
+	app/javascript/styles/bolha-ui/_expanded.scss app/javascript/styles/bolha-ui/_palette.scss \
 	app/javascript/styles/bolha-ui/_theme.scss app/javascript/styles/bolha-ui/_version.scss app/javascript/fonts/bolha-ui/ubuntu-latin-400-normal.woff2 \
 	app/javascript/fonts/bolha-ui/LICENCE.txt config/locales/bolha-ui.yml; do
 	[ -f "$t/$f" ] || fail "missing $f"

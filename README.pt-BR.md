@@ -29,6 +29,8 @@ tema.</sub>
 
 - **Oito cores** num tema só: amarelo (o padrão), laranja, vermelho, cereja, roxo, lagoa, verde e
   grafite, escolhidas em *Preferências › Aparência*.
+- **Duas variantes**: *Bolha UI*, com o espaçamento do Mastodon 5, e *Bolha UI Expandido*, o mesmo tema
+  com 10px entre as colunas da interface avançada (o Mastodon 5 usa 4px; o 4.x usava 10px).
 - **Claro, escuro e alto contraste** em cada cor, conforme a preferência da pessoa (ou o sistema). A
   esteira confere o contraste da paleta (WCAG AA, 4,5:1).
 - **Ubuntu e Ubuntu Mono** embutidas no tema. Quem liga *Usar a fonte padrão do sistema* continua com
@@ -47,8 +49,8 @@ Precisa de acesso ao código do Mastodon no servidor (instalação
 ```sh
 # como o usuário mastodon
 cd ~
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.2/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
-./mastodon-bolha-ui-2.0.2-*/install.sh ~/live
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.1.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
+./mastodon-bolha-ui-2.1.0-*/install.sh ~/live
 
 cd ~/live
 RAILS_ENV=production bundle exec rails assets:precompile
@@ -58,8 +60,8 @@ exit
 systemctl restart mastodon-web mastodon-sidekiq mastodon-streaming
 ```
 
-O `install.sh` copia o tema, as fontes e os nomes para dentro do Mastodon e acrescenta uma entrada no
-`config/themes.yml`; não mexe em mais nada, e para sem mudar nada se não for o Mastodon 5. Use
+O `install.sh` copia o tema, as fontes e os nomes para dentro do Mastodon e acrescenta duas entradas (`bolha-ui` e
+`bolha-ui-expanded`) no `config/themes.yml`; não mexe em mais nada, e para sem mudar nada se não for o Mastodon 5. Use
 `--dry-run` para ver o que ele faria e `--uninstall` para remover.
 
 Depois, cada pessoa escolhe *Bolha UI*, e então uma cor, em *Preferências › Aparência*. Para virar o
@@ -73,8 +75,8 @@ partir do código do Mastodon com o tema dentro:
 ```sh
 git clone https://github.com/mastodon/mastodon.git && cd mastodon
 git checkout v5.0.0                      # a versão que você usa
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.2/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
-../mastodon-bolha-ui-2.0.2-*/install.sh .
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.1.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
+../mastodon-bolha-ui-2.1.0-*/install.sh .
 docker build -t meu-registry/mastodon:v5.0.0-bolha-ui .
 ```
 
@@ -82,7 +84,8 @@ Use essa imagem no `web` e nos `sidekiq` (o `streaming` não muda).
 
 ### 3. Como CSS personalizado (sem acesso ao servidor)
 
-Cole o [`dist/bolha-ui.css`](dist/bolha-ui.css) em *Administração › Configurações do servidor ›
+Cole o [`dist/bolha-ui.css`](dist/bolha-ui.css) (ou o [`dist/bolha-ui-expanded.css`](dist/bolha-ui-expanded.css),
+para colunas mais espaçadas) em *Administração › Configurações do servidor ›
 Aparência › CSS personalizado*. Ele tem as oito cores; aparece o amarelo, a menos que a página já esteja
 numa cor de mesmo nome. Vale para
 todo mundo, por cima do tema de cada um. O mesmo arquivo serve como estilo pessoal com a extensão

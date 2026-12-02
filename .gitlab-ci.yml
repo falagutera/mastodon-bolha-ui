@@ -15,6 +15,10 @@ sass:
     - "grep -q 'font-family: \"Ubuntu\"' /tmp/bolha-ui.css"
     # Sass drops the quotes around an identifier: [data-theme-color=graphite]
     - grep -Eq "data-theme-color=['\"]?graphite" /tmp/bolha-ui.css
+    - npx --yes sass@1.93.2 --no-source-map --load-path=ci/stub src/app/javascript/styles/bolha-ui-expanded.scss > /tmp/bolha-ui-expanded.css
+    # Sass keeps a custom property as written: --multi-column-gap:10px
+    - grep -Eq -- '--multi-column-gap: ?10px' /tmp/bolha-ui-expanded.css
+    - "! grep -q -- '--multi-column-gap' /tmp/bolha-ui.css"
 
 palette:
   stage: test

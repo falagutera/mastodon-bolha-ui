@@ -11,6 +11,7 @@ en:
     yellow: Yellow
   themes:
     bolha-ui: Bolha UI
+    bolha-ui-expanded: Bolha UI Expanded
 es:
   color_theme:
     cherry: Cereza
@@ -23,6 +24,7 @@ es:
     yellow: Amarillo
   themes:
     bolha-ui: Bolha UI
+    bolha-ui-expanded: Bolha UI Expandido
 fr:
   color_theme:
     cherry: Cerise
@@ -35,6 +37,7 @@ fr:
     yellow: Jaune
   themes:
     bolha-ui: Bolha UI
+    bolha-ui-expanded: Bolha UI Étendu
 de:
   color_theme:
     cherry: Kirsche
@@ -47,6 +50,7 @@ de:
     yellow: Gelb
   themes:
     bolha-ui: Bolha UI
+    bolha-ui-expanded: Bolha UI Erweitert
 it:
   color_theme:
     cherry: Ciliegia
@@ -59,6 +63,7 @@ it:
     yellow: Giallo
   themes:
     bolha-ui: Bolha UI
+    bolha-ui-expanded: Bolha UI Espanso
 pt-BR:
   color_theme:
     cherry: Cereja
@@ -71,6 +76,7 @@ pt-BR:
     yellow: Amarelo
   themes:
     bolha-ui: Bolha UI
+    bolha-ui-expanded: Bolha UI Expandido
 pt-PT:
   color_theme:
     cherry: Cereja
@@ -83,3 +89,4 @@ pt-PT:
     yellow: Amarelo
   themes:
     bolha-ui: Bolha UI
+    bolha-ui-expanded: Bolha UI Expandido

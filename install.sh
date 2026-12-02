@@ -6,8 +6,8 @@
 #   --dry-run       only print what would change
 #   --uninstall     remove the files and the themes.yml entries this script added
 #
-# It copies the theme into <mastodon-dir> (styles, fonts, theme names) and adds one entry to
-# config/themes.yml, replacing the ones of Bolha UI 1.x. Nothing else in the tree is touched. Afterwards, rebuild the assets and
+# It copies the theme into <mastodon-dir> (styles, fonts, theme names) and adds its two entries
+# (bolha-ui and bolha-ui-expanded) to config/themes.yml, replacing the ones of Bolha UI 1.x. Nothing else in the tree is touched. Afterwards, rebuild the assets and
 # restart Mastodon (the script prints how).
 set -eu
 
@@ -44,6 +44,7 @@ run() {
 
 # The files the theme owns, relative to the Mastodon tree.
 files="app/javascript/styles/bolha-ui.scss
+app/javascript/styles/bolha-ui-expanded.scss
 app/javascript/styles/bolha-ui
 app/javascript/fonts/bolha-ui
 config/locales/bolha-ui.yml"
@@ -60,11 +61,22 @@ entry="bolha-ui:
     - purple
     - lagoon
     - green
+    - graphite
+bolha-ui-expanded:
+  path: styles/bolha-ui-expanded.scss
+  colors:
+    - yellow
+    - orange
+    - red
+    - cherry
+    - purple
+    - lagoon
+    - green
     - graphite"
 
-# themes.yml without our entries: the line that starts with bolha-ui and the indented ones after it.
+# themes.yml without our entries: the lines that start with bolha-ui (and 1.x's bolha-ui-gcn) and the indented ones after them.
 other_themes() {
-	awk '/^bolha-ui(-gcn)?:/ { skip = 1; next } /^[^ ]/ { skip = 0 } !skip' "$dest/config/themes.yml"
+	awk '/^bolha-ui(-gcn|-expanded)?:/ { skip = 1; next } /^[^ ]/ { skip = 0 } !skip' "$dest/config/themes.yml"
 }
 
 # Replace themes.yml with what comes from stdin, keeping the file's owner and mode.
@@ -81,7 +93,7 @@ if [ "$uninstall" -eq 1 ]; then
 	done
 	if grep -q '^bolha-ui' "$dest/config/themes.yml"; then
 		if [ "$dry" -eq 1 ]; then
-			echo "would: remove bolha-ui from config/themes.yml"
+			echo "would: remove bolha-ui and bolha-ui-expanded from config/themes.yml"
 		else
 			other_themes | write_themes
 		fi
@@ -103,9 +115,9 @@ else
 	done
 	themes=$(other_themes; echo "$entry")
 	if [ "$themes" = "$(cat "$dest/config/themes.yml")" ]; then
-		echo "themes.yml already has bolha-ui"
+		echo "themes.yml already has bolha-ui and bolha-ui-expanded"
 	elif [ "$dry" -eq 1 ]; then
-		echo "would: add bolha-ui and its colours to config/themes.yml"
+		echo "would: add bolha-ui, bolha-ui-expanded and their colours to config/themes.yml"
 	else
 		echo "$themes" | write_themes
 	fi
@@ -120,7 +132,8 @@ Next steps:
      Docker: build your own image from this tree (see the README).
   2. Restart Mastodon:
        sudo systemctl restart mastodon-web mastodon-sidekiq mastodon-streaming
-  3. Users pick "Bolha UI" and its colour in Preferences > Appearance; admins can
-     make it the site default in Administration > Server settings > Appearance.
+  3. Users pick "Bolha UI" (or "Bolha UI Expanded", with more room between the columns of
+     the advanced interface) and its colour in Preferences > Appearance; admins can make
+     either the site default in Administration > Server settings > Appearance.
   4. Coming from Bolha UI 1.x? See "Upgrading from 1.x" in the README.
 EOF

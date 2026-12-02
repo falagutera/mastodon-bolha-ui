@@ -1,0 +1,7 @@
+// Bolha UI Expanded: Bolha UI with room between the columns of the advanced web interface.
+// Mastodon 5 sets --multi-column-gap to 4px on the columns area; 4.x had 10px between columns.
+// The class comes from columns_area/styles_multi_column.module.scss: Mastodon names CSS module
+// classes after their path (vite.config.mts, generateScopedName), not a hash, so it holds across
+// builds. Check it after a Mastodon upgrade. The .layout-multiple-columns prefix makes the rule win
+// over the module's own whatever the load order.
+.layout-multiple-columns ._comp_columns_area_styles_multi_column__root{--multi-column-gap:10px;padding-inline-start:6px}

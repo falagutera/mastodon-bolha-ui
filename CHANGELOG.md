@@ -2,6 +2,14 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.1.0 — 2026-12-02
+
+- New variant, **Bolha UI Expanded** (`bolha-ui-expanded`): the same theme and eight colours with
+  10px between the columns of the advanced web interface, as in Mastodon 4.x (Mastodon 5 has 4px).
+  Pick it in Preferences › Appearance; *Bolha UI* keeps Mastodon 5's spacing.
+- `install.sh` adds and removes both entries in `config/themes.yml`; `dist/bolha-ui-expanded.css` is
+  the plain-CSS build of the variant.
+
 ## 2.0.2 — 2026-12-02
 
 - Same theme as 2.0.0. The pipelines of the 2.0.0 and 2.0.1 tags failed (a CI check, then a
