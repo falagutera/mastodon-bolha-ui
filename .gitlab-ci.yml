@@ -13,7 +13,8 @@ sass:
     # application.scss is Mastodon's own; a stub stands in for it.
     - npx --yes sass@1.93.2 --no-source-map --load-path=ci/stub src/app/javascript/styles/bolha-ui.scss > /tmp/bolha-ui.css
     - "grep -q 'font-family: \"Ubuntu\"' /tmp/bolha-ui.css"
-    - grep -q 'data-theme-color=.graphite' /tmp/bolha-ui.css
+    # Sass drops the quotes around an identifier: [data-theme-color=graphite]
+    - grep -Eq "data-theme-color=['\"]?graphite" /tmp/bolha-ui.css
 
 palette:
   stage: test
