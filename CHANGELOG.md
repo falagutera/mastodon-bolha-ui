@@ -2,6 +2,11 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.1.1 — 2026-12-02
+
+- Same theme as 2.1.0. The 2.1.0 pipeline could not start (a CI line YAML read as a map), so it has
+  no release tarball: install 2.1.1.
+
 ## 2.1.0 — 2026-12-02
 
 - New variant, **Bolha UI Expanded** (`bolha-ui-expanded`): the same theme and eight colours with

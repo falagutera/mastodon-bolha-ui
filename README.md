@@ -62,8 +62,8 @@ You need shell access to the server's Mastodon source tree (a standard
 ```sh
 # as the mastodon user
 cd ~
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.1.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
-./mastodon-bolha-ui-2.1.0-*/install.sh ~/live
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.1.1/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
+./mastodon-bolha-ui-2.1.1-*/install.sh ~/live
 
 cd ~/live
 RAILS_ENV=production bundle exec rails assets:precompile
@@ -96,8 +96,8 @@ Mastodon source with the theme added:
 ```sh
 git clone https://github.com/mastodon/mastodon.git && cd mastodon
 git checkout v5.0.0                      # the version you run
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.1.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
-../mastodon-bolha-ui-2.1.0-*/install.sh .
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.1.1/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
+../mastodon-bolha-ui-2.1.1-*/install.sh .
 docker build -t my-registry/mastodon:v5.0.0-bolha-ui .
 ```
 
