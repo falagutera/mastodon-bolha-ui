@@ -2,7 +2,7 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
-## 2.0.0 — unreleased
+## 2.0.0 — 2026-12-02
 
 For Mastodon 5 only (Mastodon 4.6 and 4.7 stay on 1.2). A new look on top of the new web interface.
 
