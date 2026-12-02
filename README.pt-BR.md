@@ -47,8 +47,8 @@ Precisa de acesso ao código do Mastodon no servidor (instalação
 ```sh
 # como o usuário mastodon
 cd ~
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
-./mastodon-bolha-ui-2.0.0-*/install.sh ~/live
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.1/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz
+./mastodon-bolha-ui-2.0.1-*/install.sh ~/live
 
 cd ~/live
 RAILS_ENV=production bundle exec rails assets:precompile
@@ -73,8 +73,8 @@ partir do código do Mastodon com o tema dentro:
 ```sh
 git clone https://github.com/mastodon/mastodon.git && cd mastodon
 git checkout v5.0.0                      # a versão que você usa
-curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.0/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
-../mastodon-bolha-ui-2.0.0-*/install.sh .
+curl -fsSL "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui/-/jobs/artifacts/v2.0.1/raw/mastodon-bolha-ui.tar.gz?job=release" | tar -xz -C ..
+../mastodon-bolha-ui-2.0.1-*/install.sh .
 docker build -t meu-registry/mastodon:v5.0.0-bolha-ui .
 ```
 
