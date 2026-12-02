@@ -2,10 +2,14 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.0.2 — 2026-12-02
+
+- Same theme as 2.0.0. The pipelines of the 2.0.0 and 2.0.1 tags failed (a CI check, then a
+  stale `dist/`), so neither has a release tarball: install 2.0.2.
+
 ## 2.0.1 — 2026-12-02
 
-- Same theme as 2.0.0. The 2.0.0 tag's pipeline failed on a CI check, so its release tarball
-  link returned 404; 2.0.1 publishes it. Install 2.0.1, not 2.0.0.
+- Not released (its pipeline failed).
 
 ## 2.0.0 — 2026-12-02
 
