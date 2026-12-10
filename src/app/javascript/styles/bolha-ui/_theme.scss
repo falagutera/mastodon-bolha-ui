@@ -30,6 +30,15 @@ html:root ._feat_navigation_panel_navigation_link__link{border-radius:999px;padd
 html:root ._feat_navigation_panel_navigation_link__link[aria-current='page'],
 html:root ._feat_navigation_panel_navigation_link__linkMini[aria-current='page']{background:var(--base-color-bg-accent);color:var(--base-color-fg-on-accent)}
 
+/* ---------- posts ---------- */
+/* markdown headings: the line under H1 and H2 takes the colour, as in 1.x (the fork draws it with the neutral border) */
+html:root .md-heading:is(.md-h1,.md-h2){border-bottom-color:var(--rich-text-decorations-color)}
+/* messages (direct visibility): a tinted card, as in 1.x, on top of Mastodon 5's faint envelope pattern;
+   local-only and expiring posts keep their own tint */
+html:root ._comp_status__isMessage:not(._comp_status__isLocalOnly,._comp_status__isExpiring),
+html:root ._feat_direct_timeline__conversation{background:var(--color-bg-highlight-solid)}
+html:root ._comp_status__isMessage ._comp_status_prepend__root{color:var(--color-text-brand)}
+
 /* ---------- details ---------- */
 /* the check sits on the mark, so the mark itself has to read on the page */
 ._comp_account_header__fieldVerifiedIcon{--color-bg-brand-base:var(--base-color-fg-accent)}

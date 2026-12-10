@@ -2,6 +2,14 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.2.0 — 2026-12-10
+
+- Markdown headings: the line under H1 and H2 takes the colour again, as in 1.x (on Mastodon 5 it
+  had turned into the neutral border).
+- Messages (direct visibility) are a tinted card again, as in 1.x, in the timelines, the
+  notifications and the conversations column, with the "private mention" label in the colour.
+  Mastodon 5 only draws a faint envelope pattern there. Local-only and expiring posts keep their own tint.
+
 ## 2.1.1 — 2026-12-02
 
 - Same theme as 2.1.0. The 2.1.0 pipeline could not start (a CI line YAML read as a map), so it has
