@@ -2,6 +2,11 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.2.1 — 2026-12-10
+
+- Notifications of messages are tinted whole, header included ("Message", "Private reply"), with
+  the header in the colour; 2.2.0 only tinted the post under it.
+
 ## 2.2.0 — 2026-12-10
 
 - Markdown headings: the line under H1 and H2 takes the colour again, as in 1.x (on Mastodon 5 it
