@@ -2,6 +2,14 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.4.0 — 2026-12-16
+
+- The fork's "Local-only" and "Self-destructing" marks speak the same language as messages: a solid
+  green or red band, edge to edge at the top of a post in the timelines, split in half when a post
+  has both. Where the post sits inside something else (notifications, threads, quotes) the marks are
+  solid pills. The hues are the fork's own (it tints those posts with them), with dark text, the same
+  in every colour and scheme.
+
 ## 2.3.0 — 2026-12-16
 
 - Messages say they are private instead of leaving it to be inferred from "Message". In
