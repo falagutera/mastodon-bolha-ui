@@ -17,7 +17,7 @@ OUT = REPO_DIR / (sys.argv[1] if len(sys.argv) > 1 else "public")
 VERSION = (REPO_DIR / "VERSION").read_text().strip()
 REPO = "https://gitlab.gutocarvalho.net/open/bolha/mastodon-bolha-ui"
 TARBALL = f"{REPO}/-/jobs/artifacts/v{VERSION}/raw/mastodon-bolha-ui.tar.gz?job=release"
-IMAGES = ["home-dark", "home-light", "phone", "colours", "advanced-light", "advanced-dark"]
+IMAGES = ["home-dark", "home-light", "phone", "colours", "advanced-light", "advanced-dark", "marks"]
 
 
 def releases(limit=5):
@@ -59,8 +59,9 @@ T = {
         "cta_install": "Como instalar", "cta_repo": "Código no GitLab",
         "s_shots": "como fica",
         "caps": ["Coluna única, escuro", "Coluna única, claro", "No celular: amarelo e lagoa",
-                 "As oito cores, claro e escuro", "Interface avançada, claro", "Interface avançada, escuro"],
-        "mock": "As imagens são de um servidor de teste com o fork do Mastodon da bolha, com pessoas e posts inventados. A hora exata, os ícones coloridos de visibilidade e o cartão da barra lateral são do fork, não do tema.",
+                 "As oito cores, claro e escuro", "Interface avançada, claro", "Interface avançada, escuro",
+                 "Faixas: só local, autodestrutivo e só seguidores"],
+        "mock": "As imagens são de um servidor de teste com o fork do Mastodon da bolha, com pessoas e posts inventados; a das faixas é do bolha.us. A hora exata, os ícones coloridos de visibilidade, o cartão da barra lateral e os rótulos das faixas são do fork, não do tema.",
         "s_what": "o que vem",
         "what": [
             ("Oito cores", "Amarelo (o padrão), laranja, vermelho, cereja, roxo, lagoa, verde e grafite, num tema só."),
@@ -95,8 +96,9 @@ T = {
         "cta_install": "How to install", "cta_repo": "Code on GitLab",
         "s_shots": "how it looks",
         "caps": ["Single column, dark", "Single column, light", "On the phone: yellow and lagoon",
-                 "The eight colours, light and dark", "Advanced interface, light", "Advanced interface, dark"],
-        "mock": "The screenshots are from a test server running the bolha fork of Mastodon, with made-up people and posts. The exact times, the coloured visibility icons and the sidebar card come from the fork, not from the theme.",
+                 "The eight colours, light and dark", "Advanced interface, light", "Advanced interface, dark",
+                 "Bands: local-only, self-destructing and followers-only"],
+        "mock": "The screenshots are from a test server running the bolha fork of Mastodon, with made-up people and posts; the one with the bands is from bolha.us. The exact times, the coloured visibility icons, the sidebar card and the band labels come from the fork, not from the theme.",
         "s_what": "what you get",
         "what": [
             ("Eight colours", "Yellow (the default), orange, red, cherry, purple, lagoon, green and graphite, in one theme."),
