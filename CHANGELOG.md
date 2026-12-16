@@ -2,6 +2,15 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.3.0 — 2026-12-16
+
+- Messages say they are private instead of leaving it to be inferred from "Message". In
+  notifications the header is a solid band in the colour, with a lock in place of the @, and
+  "Message" reads "Private message" (English) or "Mensagem privada" (Portuguese); "Private reply"
+  keeps its own words. Messages in the timelines, the notifications and the conversations column get
+  a stronger tint and a thin ring in the colour; local-only and expiring posts keep their tint and
+  get the ring.
+
 ## 2.2.1 — 2026-12-10
 
 - Notifications of messages are tinted whole, header included ("Message", "Private reply"), with
