@@ -2,6 +2,12 @@
 
 All notable changes to Bolha UI. Versions follow [SemVer](https://semver.org/); releases are Git tags (`vX.Y.Z`).
 
+## 2.5.0 — 2026-12-16
+
+- Followers-only posts get a blue "Followers only" band ("Só seguidores" in Portuguese), in the same
+  style as the local-only and self-destructing marks. The label itself comes from the fork
+  (`.status__mark--followers`); the theme paints it solid blue with dark text (7.6:1).
+
 ## 2.4.0 — 2026-12-16
 
 - The fork's "Local-only" and "Self-destructing" marks speak the same language as messages: a solid
