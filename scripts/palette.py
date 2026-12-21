@@ -39,7 +39,7 @@ C = {
  'graphite':('Graphite', 265,.004, oklch(.36, .012, 265),(.36, .012, 265),oklch(.86, .006, 265),(.90, .005, 265),'white'),
 }
 
-# red is the gcn family's red (open/gcn/ui, style.css): its exact tones where the generated ones drift to brown and salmon
+# red is the gcn family's red (open/base/ui, style.css): its exact tones where the generated ones drift to brown and salmon
 EXACT = {
  ('red', 'light'): dict(text='#A3172A'),
  ('red', 'dark'):  dict(bg='#1B1E25', desktop='#14161B', fg='#ECEEF1', on='#14161B', text='#FF6B78'),
