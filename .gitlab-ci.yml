@@ -1,7 +1,7 @@
 # Checks the theme on every push: the SCSS compiles, dist/ matches the sources, install.sh
-# works on a fake Mastodon tree, plus the shared security stage (open/gcn/ci-templates).
+# works on a fake Mastodon tree, plus the shared security stage (open/base/ci-templates).
 include:
-  - project: 'open/gcn/ci-templates'
+  - project: 'open/base/ci-templates'
     file: '/security.yml'
     ref: main
 stages: [security, test, deploy]
